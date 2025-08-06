@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Mood Checker</title>
+    <style>
+        body {
+            background: #ffb6c1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 350px;
+        }
+        h1 {
+            color: #e75480;
+            margin-bottom: 20px;
+        }
+        .options {
+            margin-top: 30px;
+        }
+        button {
+            background: #e75480;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 32px;
+            margin: 0 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #b03a5b;
+        }
+        .response {
+            margin-top: 30px;
+            font-size: 1.2em;
+            color: #1d2b64;
+        }
+        .bear-fade-in {
+            opacity: 1;
+            animation: fadeInBear 1s;
+        }
+        @keyframes fadeInBear {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Are you in a bad mood??</h1>
+        <div class="options">
+            <button onclick="showResponse('yes')">Yes</button>
+            <button onclick="showResponse('no')">No</button>
+        </div>
+        <div class="response" id="response"></div>
+    </div>
+    <script>
+        function showResponse(answer) {
+            const response = document.getElementById('response');
+            if (answer === 'yes') {
+                response.innerHTML =
+                  "don't worry im here<br>" +
+                  "<img id='sad-img' src='sad.gif' alt='Sad' style='margin-top:15px;max-width:100px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.12);'>";
+                // Add animation after image loads
+                const sadImg = document.getElementById('sad-img');
+                if (sadImg) {
+                  sadImg.classList.remove('bear-fade-in');
+                  void sadImg.offsetWidth;
+                  sadImg.onload = function() {
+                    sadImg.classList.add('bear-fade-in');
+                  };
+                  if (sadImg.complete) {
+                    sadImg.classList.add('bear-fade-in');
+                  }
+                }
+            } else {
+                response.innerHTML =
+                  "Yes i know you LOVE ME<br>" +
+                  "<img id='hugging-img' src='hugging.gif' alt='Hugging' style='margin-top:15px;max-width:140px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.12);'>";
+                // Add animation after image loads
+                const huggingImg = document.getElementById('hugging-img');
+                if (huggingImg) {
+                  huggingImg.classList.remove('bear-fade-in');
+                  void huggingImg.offsetWidth;
+                  huggingImg.onload = function() {
+                    huggingImg.classList.add('bear-fade-in');
+                  };
+                  if (huggingImg.complete) {
+                    huggingImg.classList.add('bear-fade-in');
+                  }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
